@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Hac ve Umre Rehberi</title>
+<meta name="claude:search" content="Hac ve umre ibadetini adım adım yaptıran Türkçe 3B rehber uygulaması. Mihmandar eşliğinde kafileyle Mikat, Kâbe, Safâ-Merve, Mina, Arafat, Müzdelife ve Cemerat gezilir; dualar önce Arapça sonra Türkçe dinlenir. Gerçek fotoğraflar, 2B ve 3B harita, yön tuşları ve ekran düğmeleriyle yürüyüş içerir.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#003f31">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hac ve Umre">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="simge/simge-192.png">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body class="giriste">
+<canvas id="sahne" aria-label="3B sahne"></canvas>
+
+<section id="giris">
+  <div class="gmetin">
+    <h1>Hac ve Umre Rehberi</h1>
+    <p>Mihmandarımız Hasan Hoca ve kafilemizle durak durak yürüyün. Ne giyileceğini, nereye gidileceğini, hangi duanın okunacağını yerinde öğrenin.</p>
+    <fieldset><legend>Karakterin</legend>
+      <label><input type="radio" name="cins" value="e" checked><span>Erkek</span></label>
+      <label><input type="radio" name="cins" value="k"><span>Kadın</span></label>
+    </fieldset>
+    <div class="secim">
+      <button id="b-umre" data-mod="umre"><b>Umre</b><span>12 durak: Mikat, tavaf, sa'y, tıraş</span></button>
+      <button id="b-hac" data-mod="hac"><b>Hac</b><span>13 durak: Mina, Arafat, Müzdelife, Cemerat, tavaflar</span></button>
+    </div>
+    <button class="tamdg" data-tam><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg><span>Tam ekran</span></button>
+    <p id="yukleniyor" role="status">Sahne hazırlanıyor…</p>
+  </div>
+</section>
+
+<header id="ust">
+  <div id="levha"><div id="ok" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 34 22H25V36H15V22H6Z"/></svg></div><div><p id="l-no"></p><h2 id="l-ad"></h2><p id="l-yer"></p></div></div>
+  <nav id="araclar">
+    
+    <button id="a-harita2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7 9 4Zm0 0v13m6-10v13"/></svg><span>2B harita</span></button>
+    <button id="a-harita3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c3 2.6 3.8 5.6 3.8 9S15 18.400 12 21c-3-2.600-3.800-5.600-3.800-9S9 5.600 12 3Z"/></svg><span>3B harita</span></button>
+    <button id="a-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.500-2.500h5L16 7h4v12H4V7Zm8 2.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7Z"/></svg><span>Fotoğraf</span></button>
+    <button id="a-ayar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 12h2m5 0h9M4 17h9m5 0h2M15.500 5v4M8.500 10v4M15.500 15v4"/></svg><span>Ayarlar</span></button>
+    <button id="a-ev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-5.500h-5V20H4v-9Z"/></svg><span>Ana ekran</span></button>
+    <button data-tam aria-label="Tam ekran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg><span>Tam ekran</span></button>
+  
+  </nav>
+</header>
+<ol id="duraklar" aria-label="Duraklar"></ol>
+
+<aside id="panel">
+  <div class="sekmeler" role="tablist"></div>
+  <div id="p-icerik"></div>
+</aside>
+<button id="panel-ac" aria-label="Bilgi panelini aç veya kapat"></button>
+
+<div id="mini"><canvas id="mini-c" width="260" height="260"></canvas></div>
+<div id="yon" aria-label="Yön düğmeleri"><button data-y="ileri" aria-label="İleri">▲</button><button data-y="sol" aria-label="Sola">◀</button><button data-y="sag" aria-label="Sağa">▶</button><button data-y="geri" aria-label="Geri">▼</button></div>
+<div id="kam"><button id="k-yakin" aria-label="Yakınlaş">+</button><button id="k-uzak" aria-label="Uzaklaş">−</button><button id="k-goz" aria-pressed="false">Kahraman gözü</button><button id="k-drone" aria-pressed="false">Drone çekimi</button><button id="k-kus">Kuşbakışı</button><button id="k-anka">Anka kuşları</button></div>
+
+<div id="alt">
+  <div id="gorev"></div>
+  <div id="altyazi"><button id="s-geri" aria-label="Önceki cümle">⏮</button><button id="s-oynat" aria-label="Oynat veya duraklat">❚❚</button><button id="s-ileri" aria-label="Sonraki cümle">⏭</button><div id="s-metin" aria-live="polite"></div></div>
+</div>
+<div id="balon"></div>
+<div id="perde"><h2></h2><p></p></div>
+<dialog id="kutu"><button id="kutu-kapat" aria-label="Kapat">✕</button><div id="kutu-ic"></div></dialog>
+<div id="h3-bilgi"></div>
+<div id="h3b"><button id="h3-umre">Umre yolu</button><button id="h3-hac">Hac yolu</button><button id="h3-kapat">Haritadan çık</button></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/veri.js"></script>
+<script src="js/doku.js"></script>
+<script src="js/arac.js"></script>
+<script src="js/insan.js"></script>
+<script src="js/mekan-harem.js"></script>
+<script src="js/mekan-diger.js"></script>
+<script src="js/kuslar.js"></script>
+<script src="js/ses.js"></script>
+<script src="js/harita.js"></script>
+<script src="js/son.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>
